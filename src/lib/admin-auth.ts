@@ -1,13 +1,14 @@
 import crypto from "crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 
 const COOKIE_NAME = "conybeare_admin_session";
 const PAYLOAD = "admin:authorized:v1";
 
 function getAdminSecret(): string | null {
-  const password = process.env.ADMIN_PASSWORD?.trim();
-  if (!password) return null;
-  return password;
+  const raw = process.env.ADMIN_PASSWORD?.trim();
+  if (!raw) return null;
+  const cleaned = raw.replace(/^["']|["']$/g, "").trim();
+  return cleaned || null;
 }
 
 function signToken(secret: string): string {
@@ -38,10 +39,14 @@ export async function createAdminSession(): Promise<void> {
   if (!secret) return;
   const token = signToken(secret);
   const store = await cookies();
+  const hdrs = await headers();
+  const proto = hdrs.get("x-forwarded-proto");
+  const isHttps = proto === "https" || process.env.VERCEL === "1";
+
   store.set(COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isHttps,
     path: "/",
     maxAge: 60 * 60 * 12, // 12 hours
   });

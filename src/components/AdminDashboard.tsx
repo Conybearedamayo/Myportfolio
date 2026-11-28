@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   Database,
   Edit3,
+  Eye,
+  EyeOff,
   Heart,
   Lock,
   LogOut,
@@ -64,6 +66,7 @@ export function AdminDashboard({
   const router = useRouter();
   const { theme, toggleTheme, mounted } = useTheme();
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [projects, setProjects] = useState<Project[]>(initialProjects);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -87,6 +90,7 @@ export function AdminDashboard({
       }
       setPassword("");
       router.refresh();
+      window.location.href = "/admin";
     });
   };
 
@@ -261,15 +265,30 @@ export function AdminDashboard({
               >
                 Admin Password
               </label>
-              <input
-                id="admin-password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter ADMIN_PASSWORD"
-                className="min-h-[44px] w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-[#0B0D11] dark:text-zinc-100 dark:focus:border-teal-400 dark:focus:bg-[#11151E] sm:text-sm"
-              />
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter ADMIN_PASSWORD"
+                  className="min-h-[44px] w-full rounded-xl border border-zinc-200 bg-zinc-50 pl-3.5 pr-12 text-base text-zinc-900 placeholder:text-zinc-400 focus:border-teal-600 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-[#0B0D11] dark:text-zinc-100 dark:focus:border-teal-400 dark:focus:bg-[#11151E] sm:text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute inset-y-0 right-1 inline-flex min-w-[40px] items-center justify-center rounded-lg text-zinc-400 transition hover:text-zinc-700 dark:hover:text-zinc-200"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
             </div>
 
             {authError && (

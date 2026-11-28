@@ -202,7 +202,7 @@ export async function POST(req: NextRequest) {
     // Query live projects from NeonDB so answers stay 100% up-to-date
     const { items: liveProjects, isLiveDb } = await getProjectsData();
 
-    const apiKey = process.env.GEMINI_API_KEY?.trim();
+    const apiKey = process.env.GEMINI_API_KEY?.trim().replace(/^["']|["']$/g, "").trim();
     if (!apiKey || apiKey === "your-gemini-api-key-here") {
       return NextResponse.json(
         {

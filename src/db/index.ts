@@ -5,21 +5,27 @@ import * as schema from "./schema";
 let cachedSql: NeonQueryFunction<false, false> | null = null;
 let cachedDb: NeonHttpDatabase<typeof schema> | null = null;
 
+function getCleanDatabaseUrl(): string | null {
+  const raw = process.env.DATABASE_URL?.trim();
+  if (!raw) return null;
+  const url = raw.replace(/^["']|["']$/g, "").trim();
+  if (!url.startsWith("postgres") || url.includes("username:password@ep-your-project")) {
+    return null;
+  }
+  return url;
+}
+
 export function isDatabaseConfigured(): boolean {
-  const url = process.env.DATABASE_URL?.trim();
-  return Boolean(
-    url &&
-      url.startsWith("postgres") &&
-      !url.includes("username:password@ep-your-project")
-  );
+  return Boolean(getCleanDatabaseUrl());
 }
 
 export function getSql(): NeonQueryFunction<false, false> | null {
-  if (!isDatabaseConfigured()) {
+  const url = getCleanDatabaseUrl();
+  if (!url) {
     return null;
   }
   if (!cachedSql) {
-    cachedSql = neon(process.env.DATABASE_URL!.trim());
+    cachedSql = neon(url);
   }
   return cachedSql;
 }
