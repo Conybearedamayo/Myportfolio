@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: #f8f9fa;
+    color: #18181b;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  html.dark {
+    background-color: #0b0d11;
+    color: #f4f4f5;
+  }
+
+  body {
+    background-color: #f8f9fa;
+    color: #18181b;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.dark body {
+    background-color: #0b0d11;
+    color: #f4f4f5;
+  }
+
+  ::selection {
+    background-color: rgba(15, 118, 110, 0.16);
+    color: #0f172a;
+  }
+
+  html.dark ::selection {
+    background-color: rgba(45, 212, 191, 0.22);
+    color: #ffffff;
+  }
+}
+
+/* Clean minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.5);
+}
+
+/* Hide scrollbars on horizontal mobile pill rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle architectural dot grid for hero — light & dark */
+.hero-subtle-grid {
+  background-image: radial-gradient(
+    rgba(24, 24, 27, 0.085) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 20%,
+    #000 35%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 20%,
+    #000 35%,
+    transparent 100%
+  );
+}
+
+html.dark .hero-subtle-grid {
+  background-image: radial-gradient(
+    rgba(244, 244, 245, 0.08) 1px,
+    transparent 1px
+  );
+}
+
+/* cmdk active item styling for both themes */
+[cmdk-item][data-selected="true"] {
+  background: #f4f4f5;
+  color: #09090b;
+}
+
+html.dark [cmdk-item][data-selected="true"] {
+  background: #1f2430;
+  color: #ffffff;
+}
+
+/* Smooth GPU-only Aurora Drift animations */
+@keyframes aurora-drift-1 {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(55px, 35px, 0) scale(1.08);
+  }
+}
+
+@keyframes aurora-drift-2 {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-60px, 45px, 0) scale(1.06);
+  }
+}
+
+@keyframes aurora-drift-3 {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(40px, -45px, 0) scale(1.1);
+  }
+}
+
+.aurora-blob-1,
+.aurora-blob-2,
+.aurora-blob-3 {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (min-width: 768px) {
+  .aurora-blob-1 {
+    animation: aurora-drift-1 26s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .aurora-blob-2 {
+    animation: aurora-drift-2 32s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .aurora-blob-3 {
+    animation: aurora-drift-3 28s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob-1,
+  .aurora-blob-2,
+  .aurora-blob-3 {
+    animation: none;
+  }
+}
